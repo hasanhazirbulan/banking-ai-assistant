@@ -86,3 +86,21 @@ flowchart LR
 ```
 
 The workflow uses local rules and supports a small demo vocabulary. It accepts one demo account per balance question and has no tools that change account state.
+
+### Connect an MCP client
+
+Configure a local MCP client with the project's virtual environment as the
+command, `-m banking_assistant.mcp_server` as its arguments, and the repository
+root as its working directory.
+
+| Setting | Value |
+| --- | --- |
+| Transport | stdio |
+| Command | Absolute path to the project's `.venv/bin/python` |
+| Arguments | `-m`, `banking_assistant.mcp_server` |
+| Tool | `lookup_balance` |
+| Example arguments | `{"account_id":"DEMO-001"}` |
+
+The server exposes the same synthetic lookup used by the CLI. The MCP
+integration test launches the server process and checks discovery, input
+validation, and structured responses.
