@@ -1,13 +1,30 @@
 import argparse
 
 from .balance import lookup_balance
+from .tools import answer_balance_question
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Sentetik banka hesabı bakiyesi sorgula.")
-    parser.add_argument("account_id", help="Demo hesap kimliği, örneğin DEMO-001")
+    parser.add_argument("request", help="Demo hesap kimliği veya --model ile bakiye sorusu")
+    parser.add_argument("--model", help="Araç çağırmayı destekleyen OpenAI model kimliği")
     args = parser.parse_args()
-    print(lookup_balance(args.account_id).model_dump_json(indent=2))
+
+    if args.model is None:
+        response = lookup_balance(args.request)
+    else:
+        try:
+            from openai import OpenAI, OpenAIError
+        except ImportError:
+            parser.error("Model modu için openai paketini yükleyin.")
+        try:
+            response = answer_balance_question(
+                OpenAI().chat.completions.create, args.model, args.request
+            )
+        except (OpenAIError, ValueError) as error:
+            parser.exit(1, f"Model ile bakiye sorgusu tamamlanamadı: {type(error).__name__}\n")
+
+    print(response.model_dump_json(indent=2))
 
 
 if __name__ == "__main__":

@@ -45,4 +45,16 @@ Running `python -m banking_assistant DEMO-001` returns:
 }
 ```
 
+### Ask in natural language
+
+Install the optional OpenAI SDK with `.venv/bin/python -m pip install openai`.
+With `OPENAI_API_KEY` set in your environment, use a model that supports function calling.
+Send only synthetic demo requests.
+
+```sh
+.venv/bin/python -m banking_assistant --model YOUR_MODEL_ID "DEMO-001 hesabının bakiyesi nedir?"
+```
+
+The model selects the read-only lookup and supplies the account ID. Python validates the arguments and builds the JSON response from the synthetic store. Automated tests simulate model calls and run without a key.
+
 See [the roadmap and progress log](banking-ai-assistant-roadmap.md) for the policy Q&A and agent integration milestones.
