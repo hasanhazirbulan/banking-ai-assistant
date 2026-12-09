@@ -3,17 +3,21 @@ import argparse
 from .balance import lookup_balance
 from .policies import answer_policy
 from .tools import answer_balance_question
+from .workflow import ask
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Sentetik banka hesabı bakiyesi sorgula.")
     parser.add_argument("request", help="Demo hesap kimliği veya --model ile bakiye sorusu")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ask", action="store_true", help="Soruyu demo iş akışına yönlendir")
     mode.add_argument("--policy", action="store_true", help="Demo politika sorusu")
     mode.add_argument("--model", help="Araç çağırmayı destekleyen OpenAI model kimliği")
     args = parser.parse_args()
 
-    if args.policy:
+    if args.ask:
+        response = ask(args.request)
+    elif args.policy:
         response = answer_policy(args.request)
     elif args.model is None:
         response = lookup_balance(args.request)

@@ -66,3 +66,23 @@ See [the roadmap and progress log](banking-ai-assistant-roadmap.md) for the poli
 ```
 
 The offline retrieval mode selects a matching excerpt from the synthetic policy corpus and cites its reference. Ambiguous and unsupported queries return `insufficient_sources`.
+
+### Run the LangGraph workflow
+
+```sh
+.venv/bin/python -m banking_assistant --ask "DEMO-001 hesabının bakiyesi nedir?"
+.venv/bin/python -m banking_assistant --ask "DEMO-001’den para gönder."
+```
+
+```mermaid
+flowchart LR
+    Q["Demo question"] --> R{"LangGraph routes the request"}
+    R --> B["Read synthetic balance"]
+    R --> P["Retrieve and cite a policy excerpt"]
+    R --> U["Return out_of_scope"]
+    B --> V["Validate response"]
+    P --> V
+    U --> V
+```
+
+The workflow uses local rules and supports a small demo vocabulary. It accepts one demo account per balance question and has no tools that change account state.
