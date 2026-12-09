@@ -1,16 +1,21 @@
 import argparse
 
 from .balance import lookup_balance
+from .policies import answer_policy
 from .tools import answer_balance_question
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Sentetik banka hesabı bakiyesi sorgula.")
     parser.add_argument("request", help="Demo hesap kimliği veya --model ile bakiye sorusu")
-    parser.add_argument("--model", help="Araç çağırmayı destekleyen OpenAI model kimliği")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--policy", action="store_true", help="Demo politika sorusu")
+    mode.add_argument("--model", help="Araç çağırmayı destekleyen OpenAI model kimliği")
     args = parser.parse_args()
 
-    if args.model is None:
+    if args.policy:
+        response = answer_policy(args.request)
+    elif args.model is None:
         response = lookup_balance(args.request)
     else:
         try:

@@ -58,3 +58,11 @@ Send only synthetic demo requests.
 The model selects the read-only lookup and supplies the account ID. Python validates the arguments and builds the JSON response from the synthetic store. Automated tests simulate model calls and run without a key.
 
 See [the roadmap and progress log](banking-ai-assistant-roadmap.md) for the policy Q&A and agent integration milestones.
+
+### Look up a demo policy
+
+```sh
+.venv/bin/python -m banking_assistant --policy "Demo banka kartının yıllık ücreti nedir?"
+```
+
+The offline retrieval mode selects a matching excerpt from the synthetic policy corpus and cites its reference. Ambiguous and unsupported queries return `insufficient_sources`.

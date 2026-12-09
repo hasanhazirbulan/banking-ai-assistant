@@ -37,8 +37,10 @@ Python ile kurgusal bir bankanın politika sorularını yanıtlayan ve sentetik 
 | 2026-12-09 | Aşama 1 yerelde doğrulandı | Pydantic yanıt modeli ve CLI çalışıyor. Altı test geçti. DEMO-001 ve DEMO-999 komutları beklenen JSON’u döndürdü. Uygulama commit’i: `eeafac6`. |
 | 2026-12-09 | Aşama 2 yerelde doğrulandı | Modelin araç çağrısı kontrollü yanıtlarla test edildi. Geçerli hesap, bilinmeyen hesap ve hatalı girdiler dahil 11 test geçti. Canlı API çağrısı yapılmadı. |
 
+| 2026-12-09 | Aşama 3 doğrulandı | Sentetik politika metni ve kaynak kimliği CLI üzerinden döndü. Belirsiz ve kaynaksız sorular dahil 14 test geçti. |
+
 Bir aşama ancak kabul kontrolü çalıştırılıp sonucu kaydedildiğinde tamamlandı olarak işaretlenir. İlerleme kaydına ilgili commit ve kontrol sonucu eklenir.
 
 ## Sıradaki aşama
 
-Aşama 3’te sentetik politika belgeleri eklenecek ve asistan ilgili belgeyi kaynak göstererek yanıt verecek.
+Aşama 4’te bakiye, politika ve kapsam dışı istekler LangGraph üzerinde yönlendirilecek.
