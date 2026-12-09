@@ -1,6 +1,6 @@
 # Banking AI Assistant
 
-Python demo for a fictional bank. The first increment provides read-only balance lookup and Pydantic-validated JSON responses using synthetic accounts.
+Python assistant for a fictional bank. It answers policy questions with cited excerpts and looks up read-only demo balances. The CLI and FastAPI serve validated JSON through a LangGraph workflow. A separate MCP server exposes the balance tool to local clients.
 
 ## How balance lookup works
 
@@ -57,7 +57,7 @@ Send only synthetic demo requests.
 
 The model selects the read-only lookup and supplies the account ID. Python validates the arguments and builds the JSON response from the synthetic store. Automated tests simulate model calls and run without a key.
 
-See [the roadmap and progress log](banking-ai-assistant-roadmap.md) for the policy Q&A and agent integration milestones.
+See [the roadmap and progress log](banking-ai-assistant-roadmap.md) for milestone evidence.
 
 ### Look up a demo policy
 
@@ -65,7 +65,7 @@ See [the roadmap and progress log](banking-ai-assistant-roadmap.md) for the poli
 .venv/bin/python -m banking_assistant --policy "Demo banka kartının yıllık ücreti nedir?"
 ```
 
-The offline retrieval mode selects a matching excerpt from the synthetic policy corpus and cites its reference. Ambiguous and unsupported queries return `insufficient_sources`.
+The offline extractive RAG mode uses keyword retrieval to select a matching excerpt from the synthetic policy corpus and cites its reference. Ambiguous and unsupported queries return `insufficient_sources`.
 
 ### Run the LangGraph workflow
 
@@ -104,3 +104,21 @@ root as its working directory.
 The server exposes the same synthetic lookup used by the CLI. The MCP
 integration test launches the server process and checks discovery, input
 validation, and structured responses.
+
+### Run the HTTP API
+
+```sh
+.venv/bin/python -m uvicorn banking_assistant.api:app --host 127.0.0.1 --port 8000
+```
+
+In another terminal, send a synthetic demo question:
+
+```sh
+curl -fsS http://127.0.0.1:8000/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"Demo banka kartının yıllık ücreti nedir?"}'
+```
+
+Open [the local API docs](http://127.0.0.1:8000/docs) to try the endpoint
+interactively. CLI, API and MCP demos work with local synthetic data. Only
+the optional CLI model mode calls OpenAI.

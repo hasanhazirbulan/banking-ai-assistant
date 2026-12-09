@@ -35,14 +35,11 @@ Python ile kurgusal bir bankanın politika sorularını yanıtlayan ve sentetik 
 | 2026-12-09 | Repo başlangıç durumu doğrulandı | GitHub deposu klonlandı. Temiz `main` dalı `origin/main` ile eşleşiyor. `7cceeca` başlangıç commit’inde yalnızca `README.md` var. |
 | 2026-12-09 | Aşama 0 onaylandı | Hasan MVP kapsamını onayladı. Yanıt sözleşmesi ve sentetik demo senaryoları kabul edildi. |
 | 2026-12-09 | Aşama 1 yerelde doğrulandı | Pydantic yanıt modeli ve CLI çalışıyor. Altı test geçti. DEMO-001 ve DEMO-999 komutları beklenen JSON’u döndürdü. Uygulama commit’i: `eeafac6`. |
-| 2026-12-09 | Aşama 2 yerelde doğrulandı | Modelin araç çağrısı kontrollü yanıtlarla test edildi. Geçerli hesap, bilinmeyen hesap ve hatalı girdiler dahil 11 test geçti. Canlı API çağrısı yapılmadı. |
-| 2026-12-09 | Aşama 3 doğrulandı | Sentetik politika metni ve kaynak kimliği CLI üzerinden döndü. Belirsiz ve kaynaksız sorular dahil 14 test geçti. |
-| 2026-12-09 | Aşama 4 doğrulandı | Beş MVP senaryosu, kapsam dışı isteklerde bakiye aracının çağrılmaması ve geçersiz çıktı kontrolü dahil 17 test geçti. |
+| 2026-12-09 | Aşama 2 yerelde doğrulandı | Modelin araç çağrısı kontrollü yanıtlarla test edildi. Geçerli hesap, bilinmeyen hesap ve hatalı girdiler dahil 11 test geçti. Canlı API çağrısı yapılmadı. Commit: `dd117c9`. |
+| 2026-12-09 | Aşama 3 doğrulandı | Sentetik politika metni ve kaynak kimliği CLI üzerinden döndü. Belirsiz ve kaynaksız sorular dahil 14 test geçti. Commit: `51ff1e7`. |
+| 2026-12-09 | Aşama 4 doğrulandı | Beş MVP senaryosu, kapsam dışı isteklerde bakiye aracının çağrılmaması ve geçersiz çıktı kontrolü dahil 17 test geçti. Commit: `99f743d`. |
+| 2026-12-09 | Aşama 5 doğrulandı | Yerel MCP istemcisi aracı keşfetti, şemayı okudu ve üç girdi senaryosunu ayrı sunucu sürecinde doğruladı. Toplam 18 test geçti. Commit: `06566e4`. |
 
-| 2026-12-09 | Aşama 5 doğrulandı | Yerel MCP istemcisi aracı keşfetti, şemayı okudu ve üç girdi senaryosunu ayrı sunucu sürecinde doğruladı. Toplam 18 test geçti. |
+| 2026-12-09 | Aşama 6 doğrulandı | Beş MVP senaryosu ve geçersiz istek kontrolü FastAPI üzerinden doğrulandı. Tüm aşamalardan 20 test geçti. |
 
 Bir aşama ancak kabul kontrolü çalıştırılıp sonucu kaydedildiğinde tamamlandı olarak işaretlenir. İlerleme kaydına ilgili commit ve kontrol sonucu eklenir.
-
-## Sıradaki aşama
-
-Aşama 6’da doğrulanmış LangGraph yanıtları FastAPI üzerinden sunulacak.
