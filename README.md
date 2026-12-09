@@ -84,6 +84,17 @@ Install the OpenAI SDK, set `OPENAI_API_KEY`, and replace `YOUR_MODEL_ID` with a
 
 For direct access without a model, pass an account ID to the CLI or use `--policy` with a policy question.
 
+## What I learned
+
+| Technology | How I used it and what I learned |
+| --- | --- |
+| Python and Pydantic | I modeled successful and missing-account responses as separate types. Using `Decimal` internally and serializing it as a string showed me how to preserve the amount across the JSON boundary. |
+| OpenAI function calling | I exposed a read-only balance tool with a JSON Schema and validated the model's arguments in Python. The lookup supplies the balance, which keeps the amount independent of model output. I tested this path with simulated model responses. |
+| Policy retrieval | I matched questions against a small synthetic corpus and returned the relevant excerpt with its source ID. Testing missing and ambiguous matches taught me to make insufficient evidence an explicit response. |
+| LangGraph | I split balance lookup, policy retrieval, and out-of-scope handling into separate nodes. A shared validation step gives each route the same response contract. |
+| MCP and FastAPI | I exposed the balance lookup over MCP stdio and the full workflow through a FastAPI endpoint. Reusing the application logic kept tool discovery and HTTP request handling separate from the banking rules. |
+| Testing | I used unit tests for validation, a subprocess test for MCP, and API integration tests for the five acceptance scenarios. This gave me a way to verify each interface locally with synthetic data. |
+
 ## Tests
 
 ```sh
@@ -91,3 +102,15 @@ For direct access without a model, pass an account ID to the CLI or use `--polic
 ```
 
 The suite covers request and response validation, the five acceptance scenarios through FastAPI, and MCP discovery and invocation in a separate process. OpenAI responses are simulated, so tests run without an API key. See the [roadmap and validation record](banking-ai-assistant-roadmap.md) for milestone details.
+
+## Workflow evaluation
+
+The [workflow evaluation](evaluation/analysis.md) compares the original
+30-question benchmark before and after improvements to routing and policy
+matching. A separate 12-question challenge set documents where the rules still
+miss alternate phrasings.
+
+```sh
+.venv/bin/python -m evaluation.run
+.venv/bin/python -m evaluation.run --challenge
+```

@@ -8,19 +8,26 @@ from pydantic import BaseModel, ConfigDict, Field
 @dataclass(frozen=True)
 class Policy:
     reference: str
-    terms: frozenset[str]
+    topic: re.Pattern[str]
+    intent: re.Pattern[str]
     excerpt: str
+
+
+CARD = re.compile(r"\b(?:kart\w*|cards?)\b")
+CREDIT_CARD = re.compile(r"\b(?:kredi\s+kart\w*|credit\s+cards?)\b")
 
 
 POLICIES = (
     Policy(
         "demo-policy:debit-card-fee",
-        frozenset({"kart", "kartı", "card", "yıllık", "annual", "ücret", "ücreti", "fee"}),
+        CARD,
+        re.compile(r"\b(?:ücret\w*|aidat\w*|fees?|charges?)\b"),
         "Demo banka kartının yıllık ücreti 0 TRY'dir.",
     ),
     Policy(
         "demo-policy:lost-card",
-        frozenset({"kart", "kartı", "card", "kayıp", "kayboldu", "lost", "çalındı", "stolen"}),
+        CARD,
+        re.compile(r"\b(?:kayıp\w*|kaybol\w*|lost|çalın\w*|stolen)\b"),
         "Kayıp demo kartı için Demo Destek menüsünden Kartı Dondur seçeneği kullanılır.",
     ),
 )
@@ -45,8 +52,13 @@ class NoPolicySource(BaseModel):
 
 
 def answer_policy(question: str) -> PolicyAnswer | NoPolicySource:
-    tokens = set(re.findall(r"\w+", question.replace("İ", "i").lower()))
-    matches = [policy for policy in POLICIES if len(tokens & policy.terms) >= 2]
+    text = question.replace("İ", "i").lower()
+    if CREDIT_CARD.search(text):
+        return NoPolicySource()
+    matches = [
+        policy for policy in POLICIES
+        if policy.topic.search(text) and policy.intent.search(text)
+    ]
     if len(matches) != 1:
         return NoPolicySource()
     policy = matches[0]

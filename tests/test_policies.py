@@ -17,3 +17,13 @@ class PolicyTests(unittest.TestCase):
     def test_ambiguous_question_has_no_sources(self):
         result = answer_policy("Lost card annual fee?")
         self.assertEqual(result.status, "insufficient_sources")
+
+    def test_other_products_do_not_inherit_demo_card_fees(self):
+        for question in (
+            "What is the annual fee for a mortgage?",
+            "Kredi kartı yıllık ücreti ne kadar?",
+        ):
+            with self.subTest(question=question):
+                result = answer_policy(question)
+                self.assertEqual(result.status, "insufficient_sources")
+                self.assertEqual(result.sources, [])

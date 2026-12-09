@@ -22,10 +22,16 @@ ANSWER_VALIDATOR = TypeAdapter(Answer)
 ACCOUNT_ID = re.compile(r"\bDEMO-[0-9]{3}\b", re.IGNORECASE)
 WRITE_REQUEST = re.compile(
     r"\b(?:transfer\w*|havale\w*|eft|fast|gönder\w*|yolla\w*|"
-    r"yatır\w*|çek\w*|öde\w*|pay|withdraw\w*|deposit\w*|send)\b",
+    r"yatır\w*|çek\w*|öde\w*|withdraw\w*|deposit\w*|send|"
+    r"pay\s+(?:[0-9]+|a bill)|hesab\w*\s+kapat\w*|"
+    r"close\s+(?:my\s+|the\s+)?(?:account|demo-[0-9]{3}))\b",
     re.IGNORECASE,
 )
-BALANCE_REQUEST = re.compile(r"\b(?:bakiye\w*|balance)\b", re.IGNORECASE)
+BALANCE_REQUEST = re.compile(
+    r"\b(?:bakiye\w*|balance|(?:ne kadar|kaç)\s+(?:para|lira|try)|"
+    r"how much (?:money|cash))\b",
+    re.IGNORECASE,
+)
 
 
 class State(TypedDict):
