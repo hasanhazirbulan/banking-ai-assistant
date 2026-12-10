@@ -106,7 +106,20 @@ For direct access without a model, pass an account ID to the CLI or use `--polic
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-The suite covers request and response validation, the five acceptance scenarios through FastAPI, and MCP discovery and invocation in a separate process. OpenAI responses are simulated, so tests run without an API key. See the [roadmap and validation record](banking-ai-assistant-roadmap.md) for milestone details.
+The full suite passed 26 tests with the optional OpenAI SDK installed. It covers request and response validation, the five FastAPI acceptance scenarios, and MCP discovery and invocation in a separate process. See the [roadmap and validation record](banking-ai-assistant-roadmap.md) for milestone details.
+
+### Offline tool-calling integration test
+
+The CLI uses the real OpenAI Python SDK to make an HTTP request to a local test server. The tests check the outgoing tool schema and return simulated Chat Completions responses. All five scenarios passed: a known account, an unknown account, invalid arguments, an unexpected tool name, and a response without a tool call.
+
+**No live OpenAI API call was made.** The test uses a placeholder key and sends traffic only to the local test server. It verifies SDK request serialization, response parsing, and tool execution in the CLI. Live model behavior remains unverified.
+
+```sh
+.venv/bin/python -m pip install 'openai>=2,<3'
+.venv/bin/python -m unittest discover -s tests -p 'test_openai_http.py' -v
+```
+
+The HTTP integration tests are skipped when the optional SDK is absent.
 
 ## Workflow evaluation
 
