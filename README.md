@@ -1,6 +1,11 @@
 # Banking AI Assistant
 
-Banking AI Assistant is a Python prototype for two workflows in a fictional bank. It retrieves policy excerpts with source references and looks up balances for synthetic accounts. Both workflows return Pydantic-validated JSON.
+Banking AI Assistant is a Python prototype for answering routine questions at a fictional bank. It uses synthetic accounts and policies to demonstrate how a banking assistant can cite its sources, fetch an account balance through a read-only tool, and return a validated JSON response.
+
+- **Policy questions.** Ask “Demo banka kartının yıllık ücreti nedir?” to get the relevant policy excerpt and its source ID. If there is no clear match, the assistant reports that it lacks a source.
+- **Balance inquiries.** Ask “DEMO-001 hesabının bakiyesi nedir?” to retrieve the amount and currency from the demo dataset. Unknown accounts return a structured `not_found` response.
+
+The demo runs locally from the CLI or through a FastAPI endpoint. It also exposes the balance lookup to MCP clients. Real customer data and transaction execution are outside the demo scope.
 
 ## Quick start
 
