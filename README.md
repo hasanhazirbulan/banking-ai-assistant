@@ -7,6 +7,17 @@ Banking AI Assistant is a Python prototype for answering routine questions at a 
 
 The demo runs locally from the CLI or through a FastAPI endpoint. It also exposes the balance lookup to MCP clients. Real customer data and transaction execution are outside the demo scope.
 
+## Project retrospective
+
+**Problem.** Banking answers must be grounded in policy and account data.
+
+**Engineering decision & trade-off.** Separate read-only lookup, policy retrieval, rule routing and validated responses rather than allowing a model to invent figures.
+
+**What changed / evidence.** 26 documented tests include five simulated SDK scenarios. DEMO-001 returns 1250.50 TRY; unsupported requests abstain. No real banking deployment.
+
+**What I would do differently today.** Evaluate independent paraphrases and live model behavior separately; add authentication and account authorization before real data.
+
+
 ## Quick start
 
 With Python 3.12 installed, run the following from the repository root.
